@@ -119,6 +119,26 @@ class TestEditDistance(unittest.TestCase):
         self.assertEqual(SequenceMatcher(a=[], b=[]).ratio(), 1.0)
         self.assertEqual(SequenceMatcher(a=[], b=[]).distance(), 0)
 
+    def test_distance_with_shared_nan(self):
+        """A shared NaN compares equal inside lists but not as an element."""
+        nan = float("nan")
+        sm = SequenceMatcher(a=[1, nan], b=[1, nan])
+        self.assertEqual(sm.distance(), 1)
+        self.assertEqual(sm.matches(), 1)
+        self.assertEqual(
+            sm.get_opcodes(), [["equal", 0, 1, 0, 1], ["replace", 1, 2, 1, 2]]
+        )
+
+    def test_ratio_without_sequence_truth_value(self):
+        """Array-like sequences may not have a single truth value."""
+
+        class Tokens(list):
+            def __bool__(self):
+                raise ValueError("ambiguous truth value")
+
+        sm = SequenceMatcher(a=Tokens([1, 2]), b=Tokens([1, 3]))
+        self.assertEqual(sm.ratio(), 0.5)
+
     def test_custom_test_function(self):
         """A custom test function must be honored even when the sequences
         compare equal with ==."""

@@ -40,12 +40,13 @@ def edit_distance(seq1: Sequence, seq2: Sequence, test=operator.eq):
     Computes the edit distance between the two given sequences.  This uses the
     relatively fast method that only constructs two columns of the 2d array
     for edits.  This function actually uses four columns because we track the
-    number of matches too.
+    number of matches too. The comparison applies to individual elements,
+    even when the sequences themselves compare equal.
     """
     m = len(seq1)
     n = len(seq2)
     # Special, easy cases:
-    if test is operator.eq and seq1 == seq2:
+    if test is operator.eq and m == n and all(map(test, seq1, seq2)):
         return 0, n
     if m == 0:
         return n, 0
