@@ -13,7 +13,7 @@ jobs:
           fetch-depth: 0  # hatch-vcs derives the version from the release tag
       - uses: astral-sh/setup-uv@v7
         with:
-          python-version: "3.x"
+          python-version: "3.13"
       - name: Build package
         run: uv build
       - name: Publish package
