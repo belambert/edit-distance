@@ -113,9 +113,10 @@ class SequenceMatcher:
 
     def ratio(self) -> float:
         """Ratio of matches to the average sequence length."""
-        if not self.seq1 and not self.seq2:
+        total = len(self.seq1) + len(self.seq2)
+        if total == 0:
             return 1.0
-        return 2.0 * self.matches() / (len(self.seq1) + len(self.seq2))
+        return 2.0 * self.matches() / total
 
     def quick_ratio(self) -> float:
         """Same as :py:meth:`ratio`."""
